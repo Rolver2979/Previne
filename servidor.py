@@ -28,10 +28,10 @@ class Servidor(BaseHTTPRequestHandler):
         self.wfile.write(corpo)
 
     def do_GET(self):
-        arquivos = {'/': ('index.html', 'text/html'), '/index.html': ('index.html', 'text/html'), '/style.css': ('style.css', 'text/css'), '/script.js': ('script.js', 'text/javascript')}
+        arquivos = {'/': ('index.html', 'text/html'), '/index.html': ('index.html', 'text/html'), '/style.css': ('style.css', 'text/css'), '/script.js': ('script.js', 'text/javascript'), '/logo.png': ('logo.png', 'image/png'), '/favicon.png': ('favicon.png', 'image/png')}
         if self.path in arquivos:
             nome, tipo = arquivos[self.path]
-            return self.responder(200, (BASE / nome).read_bytes(), tipo + '; charset=utf-8')
+            return self.responder(200, (BASE / nome).read_bytes(), tipo if tipo.startswith('image/') else tipo + '; charset=utf-8')
         if self.path == '/consulta':
             with sqlite3.connect(BANCO) as con:
                 registros = con.execute('SELECT id,nome,email,assunto,mensagem,criado_em FROM solicitacoes ORDER BY id DESC').fetchall()
